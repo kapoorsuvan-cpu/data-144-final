@@ -1,0 +1,52 @@
+{
+  "seed": 144,
+  "python": "3.13.0",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "execution_utc": "2026-12-01T05:30:24.945429+00:00",
+  "selection": {
+    "selected_model": "forest",
+    "params": {
+      "max_depth": 8,
+      "max_features": 0.5,
+      "min_samples_leaf": 5
+    },
+    "all_family_winners": {
+      "logistic": {
+        "params": {
+          "C": 1
+        },
+        "cv_ap": 0.532121711826529
+      },
+      "tree": {
+        "params": {
+          "max_depth": 6,
+          "min_samples_leaf": 50
+        },
+        "cv_ap": 0.5155207061483796
+      },
+      "forest": {
+        "params": {
+          "max_depth": 8,
+          "max_features": 0.5,
+          "min_samples_leaf": 5
+        },
+        "cv_ap": 0.5526955584117951
+      }
+    },
+    "rule": "maximum mean 3-fold training CV average precision",
+    "engineered_features": true,
+    "threshold_f2": 0.12000000000000001,
+    "review_fraction": 0.1,
+    "frozen_utc": "2026-12-01T05:28:58.760900+00:00",
+    "test_used_for_selection": false
+  },
+  "fit": {
+    "seconds": 5.91233616694808,
+    "warnings": [],
+    "iterations": []
+  },
+  "source_commit_before_final": "f57a0ebddd47daea62314c9230f236be02884983",
+  "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933"
+}

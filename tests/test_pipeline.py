@@ -41,3 +41,42 @@ def test_scaler_train_only_and_unseen_category():
     unseen['LIMIT_BAL'] = 1e10
     assert pipe.predict_proba(unseen).shape == (2, 2)
     np.testing.assert_array_equal(original, scaler.mean_)
+
+
+def test_cv_groups_disjoint():
+    from sklearn.model_selection import StratifiedGroupKFold
+    from src.data import SEED
+    df = load().query("split == 'train'")
+    for a, b in StratifiedGroupKFold(3, shuffle=True, random_state=SEED+2).split(df, df.default, df.group):
+        assert not set(df.group.iloc[a]) & set(df.group.iloc[b])
+        assert set(df.default.iloc[b]) == {0, 1}
+
+
+def test_saved_test_metrics_and_selection():
+    import json
+    from src.data import ROOT
+    r = ROOT / 'reports'
+    if not (r / 'test_predictions.csv').exists():
+        import pytest
+        pytest.skip('Final experiment not run yet')
+    selection = json.loads((r / 'selection.json').read_text())
+    cv = pd.read_csv(r / 'cv_results.csv')
+    winner = cv.loc[cv.mean_test_ap.idxmax()]
+    assert selection['selected_model'] == winner.model
+    assert selection['test_used_for_selection'] is False
+    predictions = pd.read_csv(r / 'test_predictions.csv')
+    actual = metrics(predictions.actual, predictions.probability)
+    scores = pd.read_csv(r / 'final_scores.csv')
+    saved = scores.query("model == 'selected_refit' and split == 'test'").iloc[0]
+    for key, value in actual.items():
+        assert np.isclose(saved[key], value)
+    assert not set(predictions.ID) & set(load().query("split != 'test'").ID)
+    np.testing.assert_array_equal(top_mask(predictions.probability), predictions.review_top10)
+
+
+def test_loss_objective_and_convergence():
+    from src.data import ROOT
+    loss = pd.read_csv(ROOT / 'reports/loss_convergence.csv')
+    np.testing.assert_allclose(loss.train_log_loss + loss.l2_penalty, loss.regularized_train_objective)
+    assert loss.regularized_train_objective.iloc[-1] < loss.regularized_train_objective.iloc[0]
+    assert not loss.convergence_warning.iloc[-1]

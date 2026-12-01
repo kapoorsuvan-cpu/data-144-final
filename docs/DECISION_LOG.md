@@ -166,3 +166,48 @@ cap. Training regularized objective fell from 0.468777 at one iteration to
 at convergence: solving the training objective more accurately does not ensure
 better generalization. We retain a converged optimizer and tune C by CV; we do
 not retroactively select an iteration budget using test results.
+
+## 08 — Final test opened after freeze; conclusions, not more tuning
+
+Refitted the locked forest on 24,002 development rows. Test set: 5,998 accounts.
+Actual held-out metrics: accuracy 0.817939, AP 0.551729, ROC AUC 0.782700,
+log loss 0.429243, Brier 0.134889. Threshold 0.5 yields precision 0.672566,
+recall 0.343891, F1 0.455090 (TN=4,450, FP=222, FN=870, TP=456).
+
+Top 600 accounts contain 417 of 1,326 actual defaults: 69.5% precision,
+31.4480% recall, 3.1437× random-review expectation. Most defaults remain outside
+the limited review queue, so this is useful prioritization, not comprehensive
+prevention. Logistic regression found 422 defaults in its top 600 and had slightly
+higher test accuracy; the chosen forest is NOT universally best. Forest AP and
+log loss were better. Keep the predeclared CV-AP choice; do not switch models after
+looking at test top-10% scores. A future capacity-focused study needs fresh
+holdout data and capacity-specific model selection.
+
+The secondary F2 threshold (0.12) raises test recall to 89.29% but flags 3,922
+accounts (65.39%) with 30.19% precision; it is incompatible with the 10% review
+capacity. Retain top-10% as the primary scenario. Threshold metrics are a useful
+example of why maximizing recall alone is insufficient.
+
+Group-bootstrap 95% intervals: AP 0.5233–0.5801; top-10% precision
+0.6495–0.7357. Intervals are conditional on one fitted model and account sample,
+not future-time deployment or the entire training procedure. The age >65 subgroup
+contains only 15 test accounts and 5 defaults: no reliable group conclusion.
+
+No test results caused changes to preprocessing, model configuration, features,
+or threshold. Add reporting and tests only after this point. Tests recompute saved
+metrics from predictions and verify group separation and the CV selection rule.
+
+## 09 — Make optimization tangible and preserve evidence
+
+Saved tree_impurity_examples.csv from the fitted baseline and tuned trees:
+actual root feature/threshold, root Gini, child-weighted Gini, reduction, depth,
+and leaf count. Saved illustrative_log_loss.csv with clearly synthetic probability
+examples (not extra experiments): a positive outcome at p=0.9 incurs 0.10536 loss;
+at p=0.1 it incurs 2.30259. This explains why confident errors are costly.
+The final estimator's complete settings are in final_model_parameters.json.
+
+Screenshots are real headless-browser captures of HTML tables generated from
+saved CSVs; they are not mocked terminal images. Figures are programmatically
+plotted from executed results. Each screenshot has a corresponding HTML source.
+The notebook displays saved evidence by default and provides an explicit rerun
+switch to execute the pipeline. It does not silently retrain when opened.

@@ -1,0 +1,3 @@
+model,root_feature,threshold,root_gini,weighted_child_gini,gini_reduction,depth,nodes,leaves
+unrestricted_tree,numeric__delayed_months,1.5,0.3443584483397105,0.301036262750232,0.043322185589478535,40,5231,2616
+tuned_tree,numeric__delayed_months,1.5,0.3443584483397105,0.301036262750232,0.043322185589478535,6,83,42
