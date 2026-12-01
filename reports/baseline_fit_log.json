@@ -1,0 +1,24 @@
+{
+  "dummy": {
+    "seconds": 0.022266916930675507,
+    "warnings": [],
+    "iterations": []
+  },
+  "logistic": {
+    "seconds": 0.26630333298817277,
+    "warnings": [],
+    "iterations": [
+      382
+    ]
+  },
+  "tree": {
+    "seconds": 0.2987683331593871,
+    "warnings": [],
+    "iterations": []
+  },
+  "forest": {
+    "seconds": 2.086087082978338,
+    "warnings": [],
+    "iterations": []
+  }
+}

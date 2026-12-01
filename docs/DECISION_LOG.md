@@ -88,3 +88,47 @@ Actual sizes: train 17,988 (22.1036% default), validation 6,014 (22.1816%), test
 5,998 (22.1074%). These counts are structural checks, not test model results.
 See reports/data_audit.json, raw_category_counts.csv, raw_descriptives.csv,
 split_summary.csv, and data/processed/splits.csv. The workbook SHA-256 is recorded.
+
+## 05 — Baselines completed; diagnose overfitting before tuning
+
+All models used the same training rows and financial features plus four engineered
+features. reports/baseline_scores.csv contains every score, and
+baseline_fit_log.json records runtime, optimizer iterations, and warnings.
+
+- Unconstrained tree: train AP 0.998637 vs validation AP 0.292071; train log loss
+  0.017248 vs validation 9.543841. Nearly pure leaves memorize training examples
+  and yield confidently wrong validation probabilities. Reject this complexity.
+- Forest, 200 unrestricted trees: train AP 0.997679 vs validation 0.552574;
+  train log loss 0.124345 vs validation 0.450214. Averaging helps substantially,
+  but the gap motivates regularizing its constituent trees.
+- Logistic regression C=1: validation AP 0.551763, log loss 0.436320. Its lower
+  validation log loss than the baseline forest demonstrates the distinction
+  between ranking and probability quality. Keep it as a serious candidate.
+- Baseline forest and logistic AP are extremely close; this is not evidence of
+  a meaningful forest advantage. Use the declared training-CV selection rule.
+- Loss-budget results are in reports/loss_convergence.csv. Low-budget fits may
+  legitimately warn about convergence; record them rather than suppressing them.
+  Increasing iterations is to solve the training objective, not tune to test scores.
+
+## 06 — Hyperparameter search specified before running it
+
+Three identical group-safe CV folds inside training; no validation/test fitting.
+22 candidates / 66 fold fits plus one full-training refit per model family.
+
+| Model | Parameter values | Why change it? |
+|---|---|---|
+| Logistic | C = 0.01, 0.1, 1, 10 | Test stronger/weaker L2 penalties while holding optimization tolerance fixed |
+| Tree | max_depth = 3, 6, 12 | Cap interactions to reduce observed memorization |
+| Tree | min_samples_leaf = 10, 50 | Avoid tiny, extreme-probability leaves |
+| Forest | max_depth = 8, 16, unlimited | Test complexity reduction against unrestricted structure |
+| Forest | min_samples_leaf = 5, 20 | Smooth probabilities using more observations per leaf |
+| Forest | max_features = sqrt, 0.5 | Trade individual-tree strength against inter-tree correlation |
+
+Keep forest n_estimators=200 fixed for a manageable, reproducible search; this
+project does not establish that 200 is optimal. Keep class_weight=None: we want
+scores evaluated on the observed class mix. Do not use SMOTE or class weighting
+without measuring the resulting calibration change. Explore recall through a
+validation threshold and top-10% ranking instead. Record fold-level AP, ROC AUC,
+negative log loss, training scores, standard deviations, parameters, and runtimes.
+CV loss columns are NEGATIVE log loss because sklearn maximizes scorers; negate
+them for interpretation. Highest mean CV AP wins; no test-driven revisions.
