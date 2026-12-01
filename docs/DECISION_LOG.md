@@ -73,3 +73,18 @@ References:
 - https://scikit-learn.org/stable/modules/tree.html#classification-criteria
 - https://scikit-learn.org/stable/modules/ensemble.html#forest
 - https://scikit-learn.org/stable/modules/model_evaluation.html#log-loss
+
+## 04 — Completed data audit and preprocessing
+
+Actual workbook: 30,000 rows, 6,636 defaults (22.12%), zero missing cells.
+No imputation or row deletion was needed. 345 EDUCATION values (0/5/6) were
+combined with other=4, and 54 MARRIAGE values (0) with other=3. Those columns
+remain audit-only. Retained 3,932 negative bill entries rather than incorrectly
+replacing them with zero. Raw data and pre-cleaning frequencies are preserved.
+
+Found 817 repeated financial profiles beyond the first occurrence and 85 groups
+with conflicting outcomes. Assigned identical financial profiles to one partition.
+Actual sizes: train 17,988 (22.1036% default), validation 6,014 (22.1816%), test
+5,998 (22.1074%). These counts are structural checks, not test model results.
+See reports/data_audit.json, raw_category_counts.csv, raw_descriptives.csv,
+split_summary.csv, and data/processed/splits.csv. The workbook SHA-256 is recorded.

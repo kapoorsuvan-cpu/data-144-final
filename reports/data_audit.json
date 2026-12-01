@@ -1,0 +1,14 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "rows": 30000,
+  "raw_predictors": 23,
+  "missing_cells": 0,
+  "default_count": 6636,
+  "default_rate": 0.2212,
+  "duplicate_financial_profiles_beyond_first": 817,
+  "negative_bill_cells": 3932,
+  "education_recoded": 345,
+  "marriage_recoded": 54,
+  "conflicting_label_groups": 85
+}
