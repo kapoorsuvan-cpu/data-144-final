@@ -1,7 +1,7 @@
 # Predicting Credit Card Default Risk Using Machine Learning
 
-DATA 144 final project. Team as supplied: David Robertson, Hanspal Chaudhary,
-Vishaan Joshi, Jackson Jiang, Aadi Agrawal, Sudan Kapoor.
+DATA 144 final project Team: David Robertson, Hanspal Chaudhary,
+Vishaan Joshi, Jackson Jiang, Aadi Agrawal, Suvan Kapoor.
 
 **Question:** Can historical repayment behavior improve next-month default
 ranking and identify defaults when a risk team can review only 10% of accounts?
