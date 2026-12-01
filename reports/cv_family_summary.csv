@@ -1,0 +1,4 @@
+model,params,CV train AP,CV held-out AP,Fold AP SD,CV log loss
+forest,"{""model__max_depth"": 8, ""model__max_features"": 0.5, ""model__min_samples_leaf"": 5}",0.6973880954887045,0.5526955584117951,0.004333105482446217,0.42878250577900995
+logistic,"{""model__C"": 1}",0.5505670441903235,0.532121711826529,0.0013969759764506245,0.4390390945213314
+tree,"{""model__max_depth"": 6, ""model__min_samples_leaf"": 50}",0.5647137167426367,0.5155207061483796,0.006457728447374343,0.44338054049618353

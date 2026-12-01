@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><title>01 / Baselines and overfitting</title><style>body{margin:0;background:#eef2f4;color:#132c3b;font:17px/1.5 Arial,sans-serif}
+    main{max-width:1260px;margin:28px auto;padding:38px;background:white;border-top:8px solid #12a58e}
+    h1{font-size:34px;letter-spacing:-1px;margin:8px 0} h2{margin-top:32px;font-size:23px}
+    .eyebrow{font-weight:bold;letter-spacing:3px;font-size:13px;color:#175675}
+    .subtitle{color:#526775;margin-bottom:28px} table{border-collapse:collapse;width:100%;font-size:15px}
+    th{text-align:left;background:#eaf3f5;padding:11px 10px}td{padding:10px;border-bottom:1px solid #e1e7ea}
+    tr:nth-child(even){background:#f7f9fa}p{max-width:1050px}img{max-width:100%}
+    .note{padding:16px 20px;background:#eef8f5;border-left:4px solid #12a58e}
+    footer{margin-top:32px;font-size:13px;color:#617380}code{font-size:14px}</style></head><body><main><div class="eyebrow">DATA 144 / CREDIT DEFAULT STUDY</div><h1>01 / Baselines and overfitting</h1><p class="subtitle">Training and validation only. No test scores were used at this stage.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>split</th>
+      <th>accuracy</th>
+      <th>average_precision</th>
+      <th>log_loss</th>
+      <th>precision_at_10pct</th>
+      <th>recall_at_10pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dummy</td>
+      <td>train</td>
+      <td>0.7790</td>
+      <td>0.2210</td>
+      <td>0.5282</td>
+      <td>0.2185</td>
+      <td>0.0988</td>
+    </tr>
+    <tr>
+      <td>dummy</td>
+      <td>validation</td>
+      <td>0.7782</td>
+      <td>0.2218</td>
+      <td>0.5292</td>
+      <td>0.2027</td>
+      <td>0.0915</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>train</td>
+      <td>0.8195</td>
+      <td>0.5472</td>
+      <td>0.4344</td>
+      <td>0.6926</td>
+      <td>0.3134</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>validation</td>
+      <td>0.8226</td>
+      <td>0.5518</td>
+      <td>0.4363</td>
+      <td>0.7126</td>
+      <td>0.3216</td>
+    </tr>
+    <tr>
+      <td>tree</td>
+      <td>train</td>
+      <td>0.9900</td>
+      <td>0.9986</td>
+      <td>0.0172</td>
+      <td>1.0000</td>
+      <td>0.4525</td>
+    </tr>
+    <tr>
+      <td>tree</td>
+      <td>validation</td>
+      <td>0.7276</td>
+      <td>0.2921</td>
+      <td>9.5438</td>
+      <td>0.3588</td>
+      <td>0.1619</td>
+    </tr>
+    <tr>
+      <td>forest</td>
+      <td>train</td>
+      <td>0.9900</td>
+      <td>0.9977</td>
+      <td>0.1243</td>
+      <td>1.0000</td>
+      <td>0.4525</td>
+    </tr>
+    <tr>
+      <td>forest</td>
+      <td>validation</td>
+      <td>0.8211</td>
+      <td>0.5526</td>
+      <td>0.4502</td>
+      <td>0.7093</td>
+      <td>0.3201</td>
+    </tr>
+  </tbody>
+</table><p class="note">Decision: restrict tree depth and increase minimum leaf size. The unrestricted tree’s near-perfect training fit collapses on validation, especially for log loss.</p><img src="figures/01_baseline_generalization.png"><footer>Actual saved experiment outputs • Seed 144 • UCI dataset DOI: 10.24432/C55S3H • Metrics rounded for display</footer></main></body></html>

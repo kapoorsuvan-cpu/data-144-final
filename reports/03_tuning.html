@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8"><title>03 / Tuning and the frozen choice</title><style>body{margin:0;background:#eef2f4;color:#132c3b;font:17px/1.5 Arial,sans-serif}
+    main{max-width:1260px;margin:28px auto;padding:38px;background:white;border-top:8px solid #12a58e}
+    h1{font-size:34px;letter-spacing:-1px;margin:8px 0} h2{margin-top:32px;font-size:23px}
+    .eyebrow{font-weight:bold;letter-spacing:3px;font-size:13px;color:#175675}
+    .subtitle{color:#526775;margin-bottom:28px} table{border-collapse:collapse;width:100%;font-size:15px}
+    th{text-align:left;background:#eaf3f5;padding:11px 10px}td{padding:10px;border-bottom:1px solid #e1e7ea}
+    tr:nth-child(even){background:#f7f9fa}p{max-width:1050px}img{max-width:100%}
+    .note{padding:16px 20px;background:#eef8f5;border-left:4px solid #12a58e}
+    footer{margin-top:32px;font-size:13px;color:#617380}code{font-size:14px}</style></head><body><main><div class="eyebrow">DATA 144 / CREDIT DEFAULT STUDY</div><h1>03 / Tuning and the frozen choice</h1><p class="subtitle">Three group-safe folds within training. Fold standard deviations describe variation, not confidence intervals.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>params</th>
+      <th>CV train AP</th>
+      <th>CV held-out AP</th>
+      <th>Fold AP SD</th>
+      <th>CV log loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>forest</td>
+      <td>{"model__max_depth": 8, "model__max_features": 0.5, "model__min_samples_leaf": 5}</td>
+      <td>0.6974</td>
+      <td>0.5527</td>
+      <td>0.0043</td>
+      <td>0.4288</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>{"model__C": 1}</td>
+      <td>0.5506</td>
+      <td>0.5321</td>
+      <td>0.0014</td>
+      <td>0.4390</td>
+    </tr>
+    <tr>
+      <td>tree</td>
+      <td>{"model__max_depth": 6, "model__min_samples_leaf": 50}</td>
+      <td>0.5647</td>
+      <td>0.5155</td>
+      <td>0.0065</td>
+      <td>0.4434</td>
+    </tr>
+  </tbody>
+</table><p class="note">Selected: <b>forest</b>. Parameters: {&quot;max_depth&quot;: 8, &quot;max_features&quot;: 0.5, &quot;min_samples_leaf&quot;: 5}. Selection rule: maximum mean cross-validation average precision.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>split</th>
+      <th>accuracy</th>
+      <th>average_precision</th>
+      <th>log_loss</th>
+      <th>precision_at_10pct</th>
+      <th>recall_at_10pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logistic</td>
+      <td>train</td>
+      <td>0.8195</td>
+      <td>0.5472</td>
+      <td>0.4344</td>
+      <td>0.6926</td>
+      <td>0.3134</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>validation</td>
+      <td>0.8226</td>
+      <td>0.5518</td>
+      <td>0.4363</td>
+      <td>0.7126</td>
+      <td>0.3216</td>
+    </tr>
+    <tr>
+      <td>tree</td>
+      <td>train</td>
+      <td>0.8219</td>
+      <td>0.5571</td>
+      <td>0.4241</td>
+      <td>0.7004</td>
+      <td>0.3169</td>
+    </tr>
+    <tr>
+      <td>tree</td>
+      <td>validation</td>
+      <td>0.8244</td>
+      <td>0.5356</td>
+      <td>0.4346</td>
+      <td>0.6993</td>
+      <td>0.3156</td>
+    </tr>
+    <tr>
+      <td>forest</td>
+      <td>train</td>
+      <td>0.8369</td>
+      <td>0.6706</td>
+      <td>0.3861</td>
+      <td>0.7966</td>
+      <td>0.3604</td>
+    </tr>
+    <tr>
+      <td>forest</td>
+      <td>validation</td>
+      <td>0.8271</td>
+      <td>0.5745</td>
+      <td>0.4219</td>
+      <td>0.7326</td>
+      <td>0.3306</td>
+    </tr>
+  </tbody>
+</table><h2>Feature engineering check</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>features</th>
+      <th>average_precision</th>
+      <th>log_loss</th>
+      <th>precision_at_10pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>raw_financial</td>
+      <td>0.5655</td>
+      <td>0.4266</td>
+      <td>0.7309</td>
+    </tr>
+    <tr>
+      <td>financial_plus_engineered</td>
+      <td>0.5745</td>
+      <td>0.4219</td>
+      <td>0.7326</td>
+    </tr>
+  </tbody>
+</table><p>Diagnostic comparison at fixed selected hyperparameters; not an independently tuned raw-feature model.</p><footer>Actual saved experiment outputs • Seed 144 • UCI dataset DOI: 10.24432/C55S3H • Metrics rounded for display</footer></main></body></html>

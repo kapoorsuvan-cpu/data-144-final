@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><title>04 / Final held-out test</title><style>body{margin:0;background:#eef2f4;color:#132c3b;font:17px/1.5 Arial,sans-serif}
+    main{max-width:1260px;margin:28px auto;padding:38px;background:white;border-top:8px solid #12a58e}
+    h1{font-size:34px;letter-spacing:-1px;margin:8px 0} h2{margin-top:32px;font-size:23px}
+    .eyebrow{font-weight:bold;letter-spacing:3px;font-size:13px;color:#175675}
+    .subtitle{color:#526775;margin-bottom:28px} table{border-collapse:collapse;width:100%;font-size:15px}
+    th{text-align:left;background:#eaf3f5;padding:11px 10px}td{padding:10px;border-bottom:1px solid #e1e7ea}
+    tr:nth-child(even){background:#f7f9fa}p{max-width:1050px}img{max-width:100%}
+    .note{padding:16px 20px;background:#eef8f5;border-left:4px solid #12a58e}
+    footer{margin-top:32px;font-size:13px;color:#617380}code{font-size:14px}</style></head><body><main><div class="eyebrow">DATA 144 / CREDIT DEFAULT STUDY</div><h1>04 / Final held-out test</h1><p class="subtitle">The configuration and operating policy were frozen before this evaluation. Development-refit scores are in-sample.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>split</th>
+      <th>accuracy</th>
+      <th>average_precision</th>
+      <th>log_loss</th>
+      <th>precision_at_10pct</th>
+      <th>recall_at_10pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>selected_refit</td>
+      <td>development_refit</td>
+      <td>0.8353</td>
+      <td>0.6577</td>
+      <td>0.3909</td>
+      <td>0.7801</td>
+      <td>0.3527</td>
+    </tr>
+    <tr>
+      <td>selected_refit</td>
+      <td>test</td>
+      <td>0.8179</td>
+      <td>0.5517</td>
+      <td>0.4292</td>
+      <td>0.6950</td>
+      <td>0.3145</td>
+    </tr>
+    <tr>
+      <td>baseline_dummy</td>
+      <td>test</td>
+      <td>0.7789</td>
+      <td>0.2211</td>
+      <td>0.5283</td>
+      <td>0.2500</td>
+      <td>0.1131</td>
+    </tr>
+    <tr>
+      <td>baseline_logistic</td>
+      <td>test</td>
+      <td>0.8199</td>
+      <td>0.5302</td>
+      <td>0.4428</td>
+      <td>0.7033</td>
+      <td>0.3183</td>
+    </tr>
+    <tr>
+      <td>baseline_tree</td>
+      <td>test</td>
+      <td>0.7352</td>
+      <td>0.2991</td>
+      <td>9.2618</td>
+      <td>0.3917</td>
+      <td>0.1772</td>
+    </tr>
+    <tr>
+      <td>baseline_forest</td>
+      <td>test</td>
+      <td>0.8101</td>
+      <td>0.5137</td>
+      <td>0.4530</td>
+      <td>0.6633</td>
+      <td>0.3002</td>
+    </tr>
+  </tbody>
+</table><p class="note">Top 10% review: 600 accounts reviewed, 417 actual defaults found. Precision 69.5%; recall 31.4%; lift 3.14× random review.</p><img src="figures/04_final_pr_roc.png"><p>Baseline models were fitted on 60% of data; the selected model was refitted on 80%. Use validation/CV comparisons to isolate tuning effects. Test improvements combine tuning and additional training data.</p><p>The forest does not win every metric: logistic regression finds 422 defaults in its top 600, versus 417 for the forest. The forest remains the frozen CV-AP choice. The dummy top-10% result depends on arbitrary tie order.</p><footer>Actual saved experiment outputs • Seed 144 • UCI dataset DOI: 10.24432/C55S3H • Metrics rounded for display</footer></main></body></html>

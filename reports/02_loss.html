@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><title>02 / Loss minimization</title><style>body{margin:0;background:#eef2f4;color:#132c3b;font:17px/1.5 Arial,sans-serif}
+    main{max-width:1260px;margin:28px auto;padding:38px;background:white;border-top:8px solid #12a58e}
+    h1{font-size:34px;letter-spacing:-1px;margin:8px 0} h2{margin-top:32px;font-size:23px}
+    .eyebrow{font-weight:bold;letter-spacing:3px;font-size:13px;color:#175675}
+    .subtitle{color:#526775;margin-bottom:28px} table{border-collapse:collapse;width:100%;font-size:15px}
+    th{text-align:left;background:#eaf3f5;padding:11px 10px}td{padding:10px;border-bottom:1px solid #e1e7ea}
+    tr:nth-child(even){background:#f7f9fa}p{max-width:1050px}img{max-width:100%}
+    .note{padding:16px 20px;background:#eef8f5;border-left:4px solid #12a58e}
+    footer{margin-top:32px;font-size:13px;color:#617380}code{font-size:14px}</style></head><body><main><div class="eyebrow">DATA 144 / CREDIT DEFAULT STUDY</div><h1>02 / Loss minimization</h1><p class="subtitle">These are independently fitted logistic models with increasing iteration budgets, all at C = 1.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>iteration_budget</th>
+      <th>actual_iterations</th>
+      <th>train_log_loss</th>
+      <th>l2_penalty</th>
+      <th>regularized_train_objective</th>
+      <th>validation_log_loss</th>
+      <th>convergence_warning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>1</td>
+      <td>0.4688</td>
+      <td>0.0000</td>
+      <td>0.4688</td>
+      <td>0.4640</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>2</td>
+      <td>0.4559</td>
+      <td>0.0000</td>
+      <td>0.4559</td>
+      <td>0.4505</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>5</td>
+      <td>0.4465</td>
+      <td>0.0000</td>
+      <td>0.4465</td>
+      <td>0.4419</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>10</td>
+      <td>0.4375</td>
+      <td>0.0001</td>
+      <td>0.4375</td>
+      <td>0.4347</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>25</td>
+      <td>0.4350</td>
+      <td>0.0002</td>
+      <td>0.4352</td>
+      <td>0.4359</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>50</td>
+      <td>50</td>
+      <td>0.4346</td>
+      <td>0.0002</td>
+      <td>0.4348</td>
+      <td>0.4361</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>100</td>
+      <td>100</td>
+      <td>0.4345</td>
+      <td>0.0003</td>
+      <td>0.4347</td>
+      <td>0.4363</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>300</td>
+      <td>300</td>
+      <td>0.4344</td>
+      <td>0.0003</td>
+      <td>0.4347</td>
+      <td>0.4363</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>1500</td>
+      <td>382</td>
+      <td>0.4344</td>
+      <td>0.0003</td>
+      <td>0.4347</td>
+      <td>0.4363</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table><p class="note">The optimized quantity is training log loss + the L2 penalty. Validation loss need not decrease as optimization proceeds. At the full budget, the solver stopped after 382 iterations without a convergence warning.</p><img src="figures/02_loss_and_regularization.png"><footer>Actual saved experiment outputs • Seed 144 • UCI dataset DOI: 10.24432/C55S3H • Metrics rounded for display</footer></main></body></html>
