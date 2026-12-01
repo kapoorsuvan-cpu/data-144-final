@@ -1,0 +1,14 @@
+{
+  "logistic": {
+    "seconds": 2.522997375112027,
+    "warnings": []
+  },
+  "tree": {
+    "seconds": 1.2241487503051758,
+    "warnings": []
+  },
+  "forest": {
+    "seconds": 50.395205500070006,
+    "warnings": []
+  }
+}

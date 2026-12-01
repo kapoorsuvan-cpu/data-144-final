@@ -132,3 +132,37 @@ validation threshold and top-10% ranking instead. Record fold-level AP, ROC AUC,
 negative log loss, training scores, standard deviations, parameters, and runtimes.
 CV loss columns are NEGATIVE log loss because sklearn maximizes scorers; negate
 them for interpretation. Highest mean CV AP wins; no test-driven revisions.
+
+## 07 — Tuning completed; freeze configuration BEFORE test evaluation
+
+Highest mean CV AP: forest 0.552696, logistic 0.532122, tree 0.515521.
+Choose the random forest with 200 trees, max_depth=8, min_samples_leaf=5,
+max_features=0.5, bootstrap=True, criterion='gini', seed=144. The choice is based
+on CV AP, not on test results or an invented financial payoff. All family winners
+and all 22 candidates are retained in selection.json and cv_results.csv.
+
+Tuned forest train AP 0.670599 vs validation 0.574524; the gap fell from about
+0.445 to 0.096. Validation log loss improved from 0.450214 to 0.421943. Increasing
+leaf support and limiting depth reduced overfitting without claiming to eliminate
+it. Validation top-10% defaults found increased from 427 to 441 of 1,334 defaults.
+Tuned tree validation AP improved to 0.535585 and log loss to 0.434632; it remains
+behind the forest on the declared selection metric. Logistic C=1 remained best;
+we do not pretend every hyperparameter change was helpful. No full-fit convergence
+warnings were recorded for the baseline or tuning stages.
+
+At fixed selected forest settings, raw-financial validation AP was 0.565485 and
+engineered AP 0.574524; log loss 0.426615 vs 0.421943. The top-10% difference was
+only ONE additional default (440 vs 441); do not oversell the engineered features.
+This is a diagnostic ablation, not a separately tuned raw-model comparison.
+
+Validation F2 selected threshold 0.120 from 151 thresholds spanning 0.05–0.80.
+This favors recall, can exceed the review budget, and is secondary to top-10%
+ranking. Thresholds and all their metrics are saved. Freeze model/policy in
+selection.json; refit on combined development data and evaluate test next.
+
+The logistic loss-budget exercise converged at 382 iterations within the 1,500
+cap. Training regularized objective fell from 0.468777 at one iteration to
+0.434727 when converged. Validation log loss was 0.434699 at cap=10 but 0.436320
+at convergence: solving the training objective more accurately does not ensure
+better generalization. We retain a converged optimizer and tune C by CV; we do
+not retroactively select an iteration budget using test results.
